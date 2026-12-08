@@ -1,0 +1,95 @@
+{
+  "format": 1,
+  "module": "tasks",
+  "audit_kind": "source-review",
+  "reviewer": "Codex-assisted internal review",
+  "reviewed_at": "2026-12-08",
+  "source_commit": "287162a36c395338f58f1036e9c9f411ccaa9497",
+  "source_files": {
+    "posix.c": "6fdd8a41c1dc7ededdace3d20055fd2389f4d7bb305b4f3bdc7efc7792c9556c",
+    "tasks.h": "ddb37409b08c96de775ec4ad54edce793ac3a16bf36b072b748af9888caecdfe",
+    "tasks.ts": "4b9ed3ec8d3e40119e23b0411dfa9f99aa0e1f29b65198fda6a194b71b7502f4",
+    "zx-package.json": "7d173f213ab4fa64252cffe1f1fac91e6ac19c2adddd9af2220358e04bbc5107"
+  },
+  "status": "reviewed-with-findings",
+  "findings": [
+    {
+      "id": "TASKS-1",
+      "severity": "medium",
+      "status": "fixed",
+      "title": "Text conversion could reinterpret invalid Unicode task paths or arguments",
+      "files": [
+        "posix.c"
+      ],
+      "evidence": "The text helper now validates UTF-16 surrogate pairs before UTF-8 conversion, rejects embedded NUL, and checks encoded byte limits. Dispatch validates the request object, exact operation, array entries, boolean background flag, task ID range and integral values.",
+      "recommendation": "Retain validation at the C boundary for every embedding."
+    },
+    {
+      "id": "TASKS-2",
+      "severity": "medium",
+      "status": "open",
+      "title": "Task count bounds do not bound an individual ZX program resource use",
+      "files": [
+        "posix.c"
+      ],
+      "evidence": "The provider bounds records, path size and arguments. Its execution callback has no instruction, heap, CPU or address-space quota.",
+      "recommendation": "Use trusted programs until the runtime and native host implement per-task resource limits."
+    },
+    {
+      "id": "TASKS-3",
+      "severity": "medium",
+      "status": "open",
+      "title": "The fork callback requires a single-threaded embedding",
+      "files": [
+        "posix.c",
+        "tasks.h"
+      ],
+      "evidence": "The child calls the embedding directly after fork without exec. Taiji currently has one thread. The module contract explicitly requires a single-threaded host; the provider does not detect other threads.",
+      "recommendation": "Keep the single-threaded precondition; a multithreaded host needs a separately designed process-launch backend."
+    },
+    {
+      "id": "TASKS-4",
+      "severity": "medium",
+      "status": "open",
+      "title": "Managed children inherit host authority and descriptors",
+      "files": [
+        "posix.c"
+      ],
+      "evidence": "Forked children retain the host user identity, environment and descriptors. The trusted resolver and execution callback implement the selected filesystem and ZX loading policy. This provider neither changes credentials nor applies a syscall filter.",
+      "recommendation": "Do not treat process separation as a complete hostile-code sandbox."
+    },
+    {
+      "id": "TASKS-5",
+      "severity": "low",
+      "status": "open",
+      "title": "Abnormal-parent termination signaling is Linux-specific",
+      "files": [
+        "posix.c"
+      ],
+      "evidence": "The Linux child requests SIGTERM with PR_SET_PDEATHSIG and checks the expected parent PID to cover the setup race. Other POSIX builds provide explicit disposal only. The embedding must remain the sole reaper of owned PIDs.",
+      "recommendation": "Preserve normal disposal ownership and define equivalent lifetime rules for each future backend."
+    }
+  ],
+  "limitations": [
+    "This is a source audit of the listed module files, separate from local execution tests and benchmarks. It is not an external audit or certification.",
+    "The Tao interpreter, host service registry, image resolver, embedding callback, kernel and native target are outside this source scope.",
+    "The TypeScript facade trusts replies from its explicitly installed host provider."
+  ],
+  "quantum": {
+    "classification": "not-cryptographic",
+    "algorithms": [],
+    "notes": "Process management supplies no cryptographic or post-quantum guarantee."
+  },
+  "references": [
+    {
+      "title": "Linux man-pages fork(2)",
+      "url": "https://man7.org/linux/man-pages/man2/fork.2.html",
+      "accessed_at": "2026-12-08"
+    },
+    {
+      "title": "Linux man-pages PR_SET_PDEATHSIG(2const)",
+      "url": "https://man7.org/linux/man-pages/man2/PR_SET_PDEATHSIG.2const.html",
+      "accessed_at": "2026-12-08"
+    }
+  ]
+}
