@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "name": "ziran/tasks",
+  "description": "Managed ZX task lifetimes through an explicit operating-system host.",
+  "entries": {
+    "tasks": {
+      "source": "tasks.ts",
+      "kind": "library"
+    }
+  },
+  "dependencies": {
+    "ziran/host": "latest"
+  },
+  "hosts": {
+    "include": [
+      "tasks.h",
+      "posix.c"
+    ]
+  }
+}
