@@ -14,7 +14,8 @@
   "hosts": {
     "include": [
       "tasks.h",
-      "posix.c"
+      "posix.c",
+      "audit/"
     ]
   }
 }
