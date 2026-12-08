@@ -4,12 +4,12 @@
   "audit_kind": "source-review",
   "reviewer": "Codex-assisted internal review",
   "reviewed_at": "2026-12-08",
-  "source_commit": "287162a36c395338f58f1036e9c9f411ccaa9497",
+  "source_commit": "ddf5ce19e6b2efaa833c1887ea390eb4c1ba5add",
   "source_files": {
     "posix.c": "6fdd8a41c1dc7ededdace3d20055fd2389f4d7bb305b4f3bdc7efc7792c9556c",
     "tasks.h": "ddb37409b08c96de775ec4ad54edce793ac3a16bf36b072b748af9888caecdfe",
     "tasks.ts": "4b9ed3ec8d3e40119e23b0411dfa9f99aa0e1f29b65198fda6a194b71b7502f4",
-    "zx-package.json": "7d173f213ab4fa64252cffe1f1fac91e6ac19c2adddd9af2220358e04bbc5107"
+    "zx-package.json": "d40a038b9bfd0c82f167ee596ab263adbc8766b967019f4638ad9e06d8b94631"
   },
   "status": "reviewed-with-findings",
   "findings": [
