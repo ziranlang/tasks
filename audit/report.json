@@ -9,7 +9,7 @@
     "posix.c": "6fdd8a41c1dc7ededdace3d20055fd2389f4d7bb305b4f3bdc7efc7792c9556c",
     "tasks.h": "ddb37409b08c96de775ec4ad54edce793ac3a16bf36b072b748af9888caecdfe",
     "tasks.ts": "4b9ed3ec8d3e40119e23b0411dfa9f99aa0e1f29b65198fda6a194b71b7502f4",
-    "zx-package.json": "d40a038b9bfd0c82f167ee596ab263adbc8766b967019f4638ad9e06d8b94631"
+    "zx-package.json": "5985ea1176cde183931fc73f6cca84d65f0b866333afb932922486e3ffaf1d6e"
   },
   "status": "reviewed-with-findings",
   "findings": [
@@ -90,6 +90,17 @@
       "title": "Linux man-pages PR_SET_PDEATHSIG(2const)",
       "url": "https://man7.org/linux/man-pages/man2/PR_SET_PDEATHSIG.2const.html",
       "accessed_at": "2026-12-08"
+    }
+  ],
+  "follow_up_reviews": [
+    {
+      "reviewed_at": "2026-12-09",
+      "reviewer": "Codex-assisted internal review",
+      "source_commit": "b85cd29bddcf2832623704c94f35ac5576f98dea",
+      "files": [
+        "zx-package.json"
+      ],
+      "scope": "Compared the fixed dependency revisions with the local Tao package cohort for ziran/host."
     }
   ]
 }
