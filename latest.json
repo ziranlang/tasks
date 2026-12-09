@@ -1,12 +1,12 @@
 {
   "bundle": {
     "file": "bundle.tar",
-    "sha256": "2e2367c0ffbbe7dbf6083612d744ca6ed865414412e5f33861a5e942973fcfc0"
+    "sha256": "e3685b39bde4a5141f160a643cd03d826c5b29313c67278753644cd247e4c4d1"
   },
-  "commit": "e153d4ec28f42d650ba7b4bdf8bf7b5873ec2f34",
+  "commit": "75798c2cb4fe01245177f8c77bd77d520326bf0a",
   "dependencies": {
     "ziran/host": {
-      "commit": "266c1f72836abb13d55dc711c30798beabb28dae",
+      "commit": "e3b4f6b119b68353dfb2b474831194fca9949e1b",
       "source": "sibling:host"
     }
   },
@@ -46,7 +46,7 @@
       },
       "file": "tasks.zx",
       "interface": "tasks.zx.d.ts",
-      "interface_sha256": "e67cfd5880bd9d60a28e5bd625cb8c85831828a27fda72f0455cc9c45225a0ca",
+      "interface_sha256": "b8376f286c6c6c016b8b7eb000da1dbf9d073d790aabc09648e48a6cbdadd76a",
       "kind": "library",
       "sha256": "90c1d45f4cd004e7a8334679cbe49c6e7aef8c9a7068b97331862a28c6dcc173",
       "source": "tasks.ts"
@@ -55,8 +55,8 @@
   "format": 1,
   "hosts": {
     "files": {
-      "audit/README.md": "10c776f387cab23076ba17ca5df21d3714778bc2d693611b76e6af17c5067a4d",
-      "audit/report.json": "4ed622760834511ad4a6381e1c079f64902139b02e931865a7d1cf20e3ed919f",
+      "audit/README.md": "6162e0a830766dfced4b22d30d4e35f3790e7a33cc53b187a3a0e46a8ab10607",
+      "audit/report.json": "4fbf3f2f97b663bd8d63fce4704785ddbaabbb04ae94afbe5b7542fa02fce041",
       "posix.c": "6fdd8a41c1dc7ededdace3d20055fd2389f4d7bb305b4f3bdc7efc7792c9556c",
       "tasks.h": "ddb37409b08c96de775ec4ad54edce793ac3a16bf36b072b748af9888caecdfe"
     },
@@ -64,8 +64,8 @@
   },
   "name": "ziran/tasks",
   "toolchain": {
-    "commit": "228c0359e4b04470554fd22543ed10c06c416f51",
-    "compiler_sha256": "92c603e3f1365203606878d9afd2947346f487a46ee66cd834b4427530241799",
+    "commit": "39b6b8b54309910287eb9a9ae21ae36cfbe7ecb0",
+    "compiler_sha256": "8807df313b44eb0c10745836a459ab4c3150498c7eb6cc76f0befff30ca21866",
     "repository": "ziran/tao",
     "ziran_sha256": "840363c61122ea2f83415205eb6d8d645bb4adc4c9b4e738528b6a0136156308"
   }
