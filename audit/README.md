@@ -25,3 +25,8 @@ Open findings cover per-task resource limits, inherited host authority and
 these embedding preconditions. The provider supplies no cryptographic or
 post-quantum property. Its resolver, execution callback and Tao runtime need
 separate review.
+
+The Android host dependency follow-up reviewed `568beb5`.
+The shared host resolves app Java classes through the application class
+loader on native-created threads. The provider source files matched
+their review hashes and the manifest pins match the current cohort.
