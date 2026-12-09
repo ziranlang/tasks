@@ -30,3 +30,9 @@ The Android host dependency follow-up reviewed `568beb5`.
 The shared host resolves app Java classes through the application class
 loader on native-created threads. The provider source files matched
 their review hashes and the manifest pins match the current cohort.
+
+The SDK follow-up reviewed `75798c2`. The package manifest pins match the
+SDK cohort. The existing provider source hashes match the preceding review.
+
+The declaration refresh advances the peer manifest pins for
+ziran/host@3e9b517b8be8.
