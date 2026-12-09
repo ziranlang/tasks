@@ -9,7 +9,7 @@
     "posix.c": "6fdd8a41c1dc7ededdace3d20055fd2389f4d7bb305b4f3bdc7efc7792c9556c",
     "tasks.h": "ddb37409b08c96de775ec4ad54edce793ac3a16bf36b072b748af9888caecdfe",
     "tasks.ts": "4b9ed3ec8d3e40119e23b0411dfa9f99aa0e1f29b65198fda6a194b71b7502f4",
-    "zx-package.json": "5985ea1176cde183931fc73f6cca84d65f0b866333afb932922486e3ffaf1d6e"
+    "zx-package.json": "2c804acb6669ae9d5bffb3eb8aab80ba9a59ce20af53d5b8833dfd775b443172"
   },
   "status": "reviewed-with-findings",
   "findings": [
@@ -101,6 +101,15 @@
         "zx-package.json"
       ],
       "scope": "Compared the fixed dependency revisions with the local Tao package cohort for ziran/host."
+    },
+    {
+      "reviewed_at": "2026-12-09",
+      "reviewer": "Codex-assisted internal review",
+      "source_commit": "8d4cd79bebcbfee85a330fc736fac138a46bf2ac",
+      "files": [
+        "zx-package.json"
+      ],
+      "scope": "Compared the changed manifest pins against the exact registered Tao cohort commits for ziran/host. Other source fingerprints match the preceding review."
     }
   ]
 }
