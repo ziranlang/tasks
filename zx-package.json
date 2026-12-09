@@ -9,7 +9,7 @@
     }
   },
   "dependencies": {
-    "ziran/host": "latest"
+    "ziran/host": "824715902e286f220c243b5d70a6bc5e2616ec50"
   },
   "hosts": {
     "include": [
