@@ -41,3 +41,11 @@ Source follow-up at `11c4411`. Compared tasks.ts with its prior reviewed
 fingerprint. The only source change is the import of fixed host or UI
 bindings from the canonical core. The called binding, arguments, and
 provider implementations are identical.
+
+## Follow-up 2026-12-10
+
+Source baseline `eb69c8a`. The C client constructs the four existing task operations, invokes the configured service and decodes the JSON reply. Its descriptor registers client functions only. Launch policy and access to owned task IDs still belong to the explicitly configured POSIX host and its resolver and execution callback.
+
+Local checks exercised real foreground and background lifetimes, wait and stop, denied paths, and Lua UTF-8 arguments on Linux. Chromium matched nine request and reply cases. Both Android ARM fixture builds linked the POSIX provider.
+
+TASKS-6 remains open at low severity. Missing transport returns an unavailable result. A present response is parsed strictly, and its values pass to the caller without validating the TaskReply shape. This preserves the previous behavior. Use a provider that implements the task service reply contract.

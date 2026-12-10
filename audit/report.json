@@ -3,13 +3,15 @@
   "module": "tasks",
   "audit_kind": "source-review",
   "reviewer": "Codex-assisted internal review",
-  "reviewed_at": "2026-12-09",
-  "source_commit": "ddf5ce19e6b2efaa833c1887ea390eb4c1ba5add",
+  "reviewed_at": "2026-12-10",
+  "source_commit": "eb69c8a90170b7f315f2a1c9d2ac70db693f3c3d",
   "source_files": {
+    "client.c": "6a78c8803b32fd7ca8672ef4e9b2f250159ca4de6c8926f1f27ebc1f05e0641b",
+    "native.json": "312b0525b598782228728b8a84b6db0b40e9e27abe63f0ed9b154cc2c2dc8de4",
     "posix.c": "6fdd8a41c1dc7ededdace3d20055fd2389f4d7bb305b4f3bdc7efc7792c9556c",
     "tasks.h": "ddb37409b08c96de775ec4ad54edce793ac3a16bf36b072b748af9888caecdfe",
-    "tasks.ts": "a9e8e437d23eda13eb8a6df5a2980ba46f3678f383f71d5e99291cb5bf5bfb2b",
-    "zx-package.json": "52cbac03e1ff8e3e50d1532cf2d4865dd4ee15f6d54589bae691852b7f04a117"
+    "tasks.ts": "b0b2948355a48fad280b04a91fd25016ecb1b20d84e1c8806ee178a1ea1ee9cf",
+    "zx-package.json": "92ee43ef3a1d900c0edb94a8ff6eddcf22ad55c2c2a83f92b5c68375173d5f51"
   },
   "status": "reviewed-with-findings",
   "findings": [
@@ -68,12 +70,24 @@
       ],
       "evidence": "The Linux child requests SIGTERM with PR_SET_PDEATHSIG and checks the expected parent PID to cover the setup race. Other POSIX builds provide explicit disposal only. The embedding must remain the sole reaper of owned PIDs.",
       "recommendation": "Preserve normal disposal ownership and define equivalent lifetime rules for each future backend."
+    },
+    {
+      "id": "TASKS-6",
+      "severity": "low",
+      "status": "open",
+      "title": "The typed client relies on a well-formed host reply",
+      "files": [
+        "client.c",
+        "tasks.ts"
+      ],
+      "evidence": "Missing transport returns an unavailable result. A present response is parsed strictly, and its values pass to the caller without validating the TaskReply shape. This preserves the previous behavior.",
+      "recommendation": "Use a provider that implements the task service reply contract."
     }
   ],
   "limitations": [
     "This is a source audit of the listed module files, separate from local execution tests and benchmarks. It is not an external audit or certification.",
     "The Tao interpreter, host service registry, image resolver, embedding callback, kernel and native target are outside this source scope.",
-    "The TypeScript facade trusts replies from its explicitly installed host provider."
+    "The Typed client trusts replies from its explicitly installed host provider."
   ],
   "quantum": {
     "classification": "not-cryptographic",
@@ -146,6 +160,19 @@
         "tasks.ts"
       ],
       "scope": "Compared tasks.ts with its prior reviewed fingerprint. The only source change is the import of fixed host or UI bindings from the canonical core. The called binding, arguments, and provider implementations are identical."
+    },
+    {
+      "reviewed_at": "2026-12-10",
+      "reviewer": "Codex-assisted internal review",
+      "source_commit": "eb69c8a90170b7f315f2a1c9d2ac70db693f3c3d",
+      "files": [
+        "client.c",
+        "native.json",
+        "tasks.ts",
+        "zx-package.json"
+      ],
+      "scope": "The C client constructs the four existing task operations, invokes the configured service and decodes the JSON reply. Its descriptor registers client functions only. Launch policy and access to owned task IDs still belong to the explicitly configured POSIX host and its resolver and execution callback.",
+      "verification": "Local checks exercised real foreground and background lifetimes, wait and stop, denied paths, and Lua UTF-8 arguments on Linux. Chromium matched nine request and reply cases. Both Android ARM fixture builds linked the POSIX provider."
     }
   ]
 }
