@@ -11,7 +11,7 @@
     "posix.c": "6fdd8a41c1dc7ededdace3d20055fd2389f4d7bb305b4f3bdc7efc7792c9556c",
     "tasks.h": "c7b2117838d2bff64e280c3ca51be032618b42ee0975115b2e61d43004170779",
     "tasks.ts": "b0b2948355a48fad280b04a91fd25016ecb1b20d84e1c8806ee178a1ea1ee9cf",
-    "zx-package.json": "386598fb3b67bde36db6f50285af246102e4c572bc0ce0af4ab148d41bfd5514"
+    "zx-package.json": "e316ceab201eb53495df4210f12f25f718cae866b16518013b0c9a97b4cb7cae"
   },
   "status": "reviewed-with-findings",
   "findings": [
@@ -200,6 +200,15 @@
         "tasks.h"
       ],
       "scope": "Compared tasks.h with the preceding reviewed version. The only change is wording in one comment; no code, declaration or behavior changed. All other reviewed source fingerprints matched."
+    },
+    {
+      "reviewed_at": "2026-12-10",
+      "reviewer": "Codex-assisted internal review",
+      "source_commit": "6b8b756f6d6ef81ce1cc7d7f3ec4eb16f6f5ab9a",
+      "files": [
+        "zx-package.json"
+      ],
+      "scope": "Compared dependency changes with the prior review and checked each new exact commit against its canonical module checkout. All other manifest fields and reviewed source fingerprints matched."
     }
   ]
 }
