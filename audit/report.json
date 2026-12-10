@@ -9,7 +9,7 @@
     "client.c": "6a78c8803b32fd7ca8672ef4e9b2f250159ca4de6c8926f1f27ebc1f05e0641b",
     "native.json": "312b0525b598782228728b8a84b6db0b40e9e27abe63f0ed9b154cc2c2dc8de4",
     "posix.c": "6fdd8a41c1dc7ededdace3d20055fd2389f4d7bb305b4f3bdc7efc7792c9556c",
-    "tasks.h": "ddb37409b08c96de775ec4ad54edce793ac3a16bf36b072b748af9888caecdfe",
+    "tasks.h": "c7b2117838d2bff64e280c3ca51be032618b42ee0975115b2e61d43004170779",
     "tasks.ts": "b0b2948355a48fad280b04a91fd25016ecb1b20d84e1c8806ee178a1ea1ee9cf",
     "zx-package.json": "386598fb3b67bde36db6f50285af246102e4c572bc0ce0af4ab148d41bfd5514"
   },
@@ -191,6 +191,15 @@
         "zx-package.json"
       ],
       "scope": "Compared dependency changes with the prior review and checked each new exact commit against its canonical module checkout. All other manifest fields and reviewed source fingerprints matched."
+    },
+    {
+      "reviewed_at": "2026-12-10",
+      "reviewer": "Claude-assisted internal review",
+      "source_commit": "278a06af6171f6edd7689a994de5200ec0f2c2b0",
+      "files": [
+        "tasks.h"
+      ],
+      "scope": "Compared tasks.h with the preceding reviewed version. The only change is wording in one comment; no code, declaration or behavior changed. All other reviewed source fingerprints matched."
     }
   ]
 }
