@@ -11,7 +11,7 @@
     "posix.c": "98c7ff8b0b3342b9aab56bc15dbd64027c8d99af93d35c6d1fbd87eaf8c1ffb0",
     "tasks.h": "c7b2117838d2bff64e280c3ca51be032618b42ee0975115b2e61d43004170779",
     "tasks.ts": "b0b2948355a48fad280b04a91fd25016ecb1b20d84e1c8806ee178a1ea1ee9cf",
-    "zx-package.json": "e316ceab201eb53495df4210f12f25f718cae866b16518013b0c9a97b4cb7cae"
+    "zx-package.json": "86fe6f13a7a57f2abf894586b654d74a859cfbd52e819802f1ef8c1bfc9784a6"
   },
   "status": "reviewed-with-findings",
   "findings": [
@@ -227,6 +227,15 @@
         "posix.c"
       ],
       "scope": "Compared the source before and after clang-format. All differences were whitespace and the C tokens are identical. All other reviewed fingerprints matched."
+    },
+    {
+      "reviewed_at": "2026-12-10",
+      "reviewer": "Codex-assisted internal review",
+      "source_commit": "41e9a3f2ad4ec715decf8bfd9240e440cfdfc575",
+      "files": [
+        "zx-package.json"
+      ],
+      "scope": "Compared the exact dependency pins with their reviewed manifest and verified each new pin descends from the old pin in its canonical repository. The changed declarations are ziran/host. Other manifest fields and reviewed file fingerprints matched. This follow-up reviewed the manifest changes."
     }
   ]
 }
