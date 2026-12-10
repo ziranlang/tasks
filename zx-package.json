@@ -1,7 +1,7 @@
 {
   "format": 1,
   "name": "ziran/tasks",
-  "description": "Managed ZX task lifetimes through an explicit operating-system host.",
+  "description": "Start, watch and stop child tasks.",
   "entries": {
     "tasks": {
       "source": "tasks.ts",

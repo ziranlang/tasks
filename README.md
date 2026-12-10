@@ -1,6 +1,6 @@
-# Managed ZX tasks
+# Managed tasks
 
-This reusable C module manages real POSIX child processes for ZX applications.
+This reusable C module manages real POSIX child processes for Ziran applications.
 The embedding supplies an image resolver and execution callback through
 `zx_tasks_prepare`. The TypeScript facade imports as `ziran/tasks`. It does not
 execute a host shell or arbitrary native executables.
