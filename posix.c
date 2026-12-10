@@ -173,8 +173,8 @@ static ZxValue spawn(ZxRuntime *runtime, ZxTasks *host, ZxValue request) {
   if (!task || host->next_id == INT_MAX) {
     result = error(runtime, "limit", "Managed task capacity reached");
   } else if ((image = host->config.open_image(host->config.context, path)) < 0) {
-    result = error(runtime, "not_found",
-                   "Cannot open that application in this namespace");
+    result =
+        error(runtime, "not_found", "Cannot open that application in this namespace");
   } else {
     fflush(NULL);
     pid_t parent = getpid();
