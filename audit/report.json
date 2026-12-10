@@ -8,7 +8,7 @@
   "source_files": {
     "client.c": "6a78c8803b32fd7ca8672ef4e9b2f250159ca4de6c8926f1f27ebc1f05e0641b",
     "native.json": "312b0525b598782228728b8a84b6db0b40e9e27abe63f0ed9b154cc2c2dc8de4",
-    "posix.c": "84c4fb6f3bd764985bc0dd15d0e224e5f574c82c5532c43e3c65f5241f627b32",
+    "posix.c": "98c7ff8b0b3342b9aab56bc15dbd64027c8d99af93d35c6d1fbd87eaf8c1ffb0",
     "tasks.h": "c7b2117838d2bff64e280c3ca51be032618b42ee0975115b2e61d43004170779",
     "tasks.ts": "b0b2948355a48fad280b04a91fd25016ecb1b20d84e1c8806ee178a1ea1ee9cf",
     "zx-package.json": "e316ceab201eb53495df4210f12f25f718cae866b16518013b0c9a97b4cb7cae"
@@ -218,6 +218,15 @@
         "posix.c"
       ],
       "scope": "posix.c changes only the wording of two error strings (\"Expected a nonempty application path\", \"Cannot open that application in this namespace\"); the checks, codes and control flow are unchanged. All other reviewed source fingerprints matched."
+    },
+    {
+      "reviewed_at": "2026-12-10",
+      "reviewer": "Codex-assisted internal review",
+      "source_commit": "5da9a556a4cd29c4c134d0254cecbd2cb79fb0b8",
+      "files": [
+        "posix.c"
+      ],
+      "scope": "Compared the source before and after clang-format. All differences were whitespace and the C tokens are identical. All other reviewed fingerprints matched."
     }
   ]
 }
