@@ -1,15 +1,15 @@
 # Managed tasks
 
-This reusable C module manages real POSIX child processes for Ziran applications.
+This C module manages real POSIX child processes.
 The embedding supplies an image resolver and execution callback through
 `zx_tasks_prepare`. The TypeScript facade imports as `ziran/tasks`. It does not
 execute a host shell or arbitrary native executables.
 
 ## Embedding
 
-Link `posix.c`, Tao's ZX runtime and `ziran/host` service registry. Supply a
+Link `posix.c`, the Ziran runtime and `ziran/host` service registry. Supply a
 `ZxTaskConfig` with `open_image`, which returns an owned read-only descriptor,
-and `execute`, which runs the selected ZX image in the child and returns an
+and `execute`, which runs the selected compiled image in the child and returns an
 exit status from 0 through 255. The provider closes the descriptor. The resolver
 owns path and filesystem policy; Taiji uses the rooted namespace module.
 

@@ -3,7 +3,7 @@
 
 #include "zx/runtime.h"
 
-/* Callbacks run only for explicitly requested ZX applications. open_image
+/* Callbacks run only for explicitly requested applications. open_image
  * returns a caller-owned read-only descriptor. execute runs in a forked child
  * and returns its exit status; the process host owns the descriptor. */
 typedef struct {
