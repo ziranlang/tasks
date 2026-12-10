@@ -11,7 +11,7 @@
     "posix.c": "6fdd8a41c1dc7ededdace3d20055fd2389f4d7bb305b4f3bdc7efc7792c9556c",
     "tasks.h": "ddb37409b08c96de775ec4ad54edce793ac3a16bf36b072b748af9888caecdfe",
     "tasks.ts": "b0b2948355a48fad280b04a91fd25016ecb1b20d84e1c8806ee178a1ea1ee9cf",
-    "zx-package.json": "92ee43ef3a1d900c0edb94a8ff6eddcf22ad55c2c2a83f92b5c68375173d5f51"
+    "zx-package.json": "92dcab8bb732765b948ab13b3ac476778fc0657865c3564a87e85ad0f7c832b7"
   },
   "status": "reviewed-with-findings",
   "findings": [
@@ -173,6 +173,15 @@
       ],
       "scope": "The C client constructs the four existing task operations, invokes the configured service and decodes the JSON reply. Its descriptor registers client functions only. Launch policy and access to owned task IDs still belong to the explicitly configured POSIX host and its resolver and execution callback.",
       "verification": "Local checks exercised real foreground and background lifetimes, wait and stop, denied paths, and Lua UTF-8 arguments on Linux. Chromium matched nine request and reply cases. Both Android ARM fixture builds linked the POSIX provider."
+    },
+    {
+      "reviewed_at": "2026-12-10",
+      "reviewer": "Codex-assisted internal review",
+      "source_commit": "d178e02cff26532025807279b19bba8b6fa9fbbf",
+      "files": [
+        "zx-package.json"
+      ],
+      "scope": "Compared the manifest with the preceding review. The description is the only changed field. All other reviewed source fingerprints matched."
     }
   ]
 }

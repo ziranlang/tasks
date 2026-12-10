@@ -49,3 +49,6 @@ Source baseline `eb69c8a`. The C client constructs the four existing task operat
 Local checks exercised real foreground and background lifetimes, wait and stop, denied paths, and Lua UTF-8 arguments on Linux. Chromium matched nine request and reply cases. Both Android ARM fixture builds linked the POSIX provider.
 
 TASKS-6 remains open at low severity. Missing transport returns an unavailable result. A present response is parsed strictly, and its values pass to the caller without validating the TaskReply shape. This preserves the previous behavior. Use a provider that implements the task service reply contract.
+
+The manifest follow-up at `d178e02cff26` verified the description edit.
+All other manifest fields and reviewed source fingerprints matched.
