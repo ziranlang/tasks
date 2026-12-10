@@ -1,4 +1,4 @@
-import { service } from "ziran/host";
+import { service } from "ziran";
 
 export interface TaskInfo {
   id: number;
