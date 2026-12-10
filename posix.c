@@ -143,7 +143,7 @@ static ZxValue spawn(ZxRuntime *runtime, ZxTasks *host, ZxValue request) {
   char *path = text(runtime, field(runtime, request, "path"), 4096, &path_size);
   if (!path || !path_size) {
     free(path);
-    return error(runtime, "invalid", "Expected a nonempty ZX application path");
+    return error(runtime, "invalid", "Expected a nonempty application path");
   }
   ZxValue arguments = field(runtime, request, "args");
   ZxValue background = field(runtime, request, "background");
@@ -174,7 +174,7 @@ static ZxValue spawn(ZxRuntime *runtime, ZxTasks *host, ZxValue request) {
     result = error(runtime, "limit", "Managed task capacity reached");
   } else if ((image = host->config.open_image(host->config.context, path)) < 0) {
     result = error(runtime, "not_found",
-                   "Cannot open that ZX application in this namespace");
+                   "Cannot open that application in this namespace");
   } else {
     fflush(NULL);
     pid_t parent = getpid();
