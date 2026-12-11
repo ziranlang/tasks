@@ -2,7 +2,9 @@
 
 The portable C99 client imports as `ziran/tasks`. The POSIX service manages
 child processes that run compiled ZX images. The embedding supplies an image
-resolver and execution callback through `zx_tasks_prepare`. Calls return
+resolver and execution callback through `zx_tasks_prepare`. The package
+declares `tasks` as an external service so an app can also supply its provider
+under `[services]` in `ziran.toml`. Calls return
 `error: "unavailable"` on hosts without the service, including browsers.
 
 ## Embedding
