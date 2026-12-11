@@ -1,9 +1,9 @@
 # Managed tasks
 
-This C module manages real POSIX child processes.
-The embedding supplies an image resolver and execution callback through
-`zx_tasks_prepare`. The TypeScript facade imports as `ziran/tasks`. It does not
-execute a host shell or arbitrary native executables.
+The portable C99 client imports as `ziran/tasks`. The POSIX service manages
+child processes that run compiled ZX images. The embedding supplies an image
+resolver and execution callback through `zx_tasks_prepare`. Calls return
+`error: "unavailable"` on hosts without the service, including browsers.
 
 ## Embedding
 

@@ -1,66 +1,47 @@
-#include "zx/json.h"
+#include <ziran_value.h>
 
-static ZxValue request(ZxRuntime *r, ZxValue transport, ZxValue body) {
-  ZxValue wire = zx_json_stringify(r, body);
-  ZxValue reply = zx_call(r, transport, &wire, 1);
-  if (reply.type == ZX_VOID) {
-    ZxValue keys[] = {zx_utf8(r, "ok"), zx_utf8(r, "error"), zx_utf8(r, "message")};
-    ZxValue values[] = {zx_boolean(0), zx_utf8(r, "unavailable"),
-                        zx_utf8(r, "Task host is unavailable")};
-    return zx_object(r, keys, values, 3);
+static zx_value task_request(const char *op) {
+  zx_value body = zxv_object();
+  zxv_set(body, zxv_string("op"), zxv_string(op));
+  return body;
+}
+
+static zx_value send_request(zx_value transport, zx_value parse, zx_value body) {
+  zx_value reply = zxv_call1(transport, zxv_json_stringify(body));
+  if (!zxv_equal(reply, zxv_undefined())) {
+    return zxv_call1(parse, reply);
   }
-  return zx_json_parse(r, reply, 0);
+  zx_value unavailable = zxv_object();
+  zxv_set(unavailable, zxv_string("ok"), zxv_boolean(0));
+  zxv_set(unavailable, zxv_string("error"), zxv_string("unavailable"));
+  zxv_set(unavailable, zxv_string("message"), zxv_string("Task host is unavailable"));
+  return unavailable;
 }
 
-static ZxValue spawn_task(ZxRuntime *r, ZxValue self, const ZxValue *args,
-                          size_t count) {
-  (void)self;
-  if (count != 4) {
-    return zx_void();
-  }
-  ZxValue keys[] = {zx_utf8(r, "op"), zx_utf8(r, "path"), zx_utf8(r, "args"),
-                    zx_utf8(r, "background")};
-  ZxValue values[] = {zx_utf8(r, "spawn"), zx_lua_text(r, args[1]), args[2], args[3]};
-  return request(r, args[0], zx_object(r, keys, values, 4));
+zx_value tasks_spawn(zx_value transport, zx_value parse, zx_value path, zx_value args,
+                     zx_value background) {
+  zx_value body = task_request("spawn");
+  zxv_set(body, zxv_string("path"), path);
+  zxv_set(body, zxv_string("args"), args);
+  zxv_set(body, zxv_string("background"), background);
+  return send_request(transport, parse, body);
 }
 
-static ZxValue list_tasks(ZxRuntime *r, ZxValue self, const ZxValue *args,
-                          size_t count) {
-  (void)self;
-  if (count != 1) {
-    return zx_void();
-  }
-  ZxValue key = zx_utf8(r, "op");
-  ZxValue value = zx_utf8(r, "list");
-  return request(r, args[0], zx_object(r, &key, &value, 1));
+zx_value tasks_list(zx_value transport, zx_value parse) {
+  return send_request(transport, parse, task_request("list"));
 }
 
-static ZxValue request_task(ZxRuntime *r, const ZxValue *args, size_t count,
-                            const char *op) {
-  if (count != 2) {
-    return zx_void();
-  }
-  ZxValue keys[] = {zx_utf8(r, "op"), zx_utf8(r, "id")};
-  ZxValue values[] = {zx_utf8(r, op), args[1]};
-  return request(r, args[0], zx_object(r, keys, values, 2));
+static zx_value request_task(zx_value transport, zx_value parse, const char *op,
+                             zx_value id) {
+  zx_value body = task_request(op);
+  zxv_set(body, zxv_string("id"), id);
+  return send_request(transport, parse, body);
 }
 
-static ZxValue wait_task(ZxRuntime *r, ZxValue self, const ZxValue *args,
-                         size_t count) {
-  (void)self;
-  return request_task(r, args, count, "wait");
+zx_value tasks_wait(zx_value transport, zx_value parse, zx_value id) {
+  return request_task(transport, parse, "wait", id);
 }
 
-static ZxValue stop_task(ZxRuntime *r, ZxValue self, const ZxValue *args,
-                         size_t count) {
-  (void)self;
-  return request_task(r, args, count, "stop");
-}
-
-void zx_tasks_register(ZxRuntime *r, void *platform) {
-  (void)platform;
-  zx_register_native(r, "tasks.spawn", spawn_task);
-  zx_register_native(r, "tasks.list", list_tasks);
-  zx_register_native(r, "tasks.wait", wait_task);
-  zx_register_native(r, "tasks.stop", stop_task);
+zx_value tasks_stop(zx_value transport, zx_value parse, zx_value id) {
+  return request_task(transport, parse, "stop", id);
 }

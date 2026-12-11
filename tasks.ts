@@ -1,4 +1,5 @@
-import { native, service } from "ziran";
+import { service } from "ziran";
+import { tasks_list, tasks_spawn, tasks_stop, tasks_wait } from "./client.c";
 
 export interface TaskInfo {
   id: number;
@@ -19,29 +20,23 @@ export interface TaskReply {
 }
 
 const provider = service("tasks");
-type Transport = (request: string) => string | undefined;
-const spawnTask: (
-  transport: Transport,
-  path: string,
-  args: string[],
-  background: boolean
-) => TaskReply = native("tasks.spawn");
-const listTasks: (transport: Transport) => TaskReply = native("tasks.list");
-const waitTask: (transport: Transport, id: number) => TaskReply = native("tasks.wait");
-const stopTask: (transport: Transport, id: number) => TaskReply = native("tasks.stop");
+
+function parseReply(reply: string): unknown {
+  return JSON.parse(reply);
+}
 
 export function spawn(path: string, args: string[], background: boolean): TaskReply {
-  return spawnTask(provider, path, args, background);
+  return tasks_spawn(provider, parseReply, path, args, background) as TaskReply;
 }
 
 export function list(): TaskReply {
-  return listTasks(provider);
+  return tasks_list(provider, parseReply) as TaskReply;
 }
 
 export function wait(id: number): TaskReply {
-  return waitTask(provider, id);
+  return tasks_wait(provider, parseReply, id) as TaskReply;
 }
 
 export function stop(id: number): TaskReply {
-  return stopTask(provider, id);
+  return tasks_stop(provider, parseReply, id) as TaskReply;
 }
