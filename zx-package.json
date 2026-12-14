@@ -1,6 +1,7 @@
 {
   "format": 1,
   "name": "ziran/tasks",
+  "license": "BSD-3-Clause",
   "description": "Start, watch and stop child tasks.",
   "entries": {
     "tasks": {
@@ -18,5 +19,6 @@
       "posix.c",
       "audit/"
     ]
-  }
+  },
+  "assets": ["LICENSE"]
 }
