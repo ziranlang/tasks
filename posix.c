@@ -1,7 +1,7 @@
 #define _POSIX_C_SOURCE 200809L
 #include "tasks.h"
 #include "services.h"
-#include "zx/json.h"
+#include "../json/host.h"
 #include <errno.h>
 #include <limits.h>
 #include <math.h>
@@ -275,14 +275,22 @@ static ZxValue dispatch(ZxRuntime *runtime, ZxTasks *host, ZxValue request) {
   return result;
 }
 
+/* Replies are raw JSON data. A value with no RFC 8259 form is a defect in
+ * this provider: fail with its name instead of dropping it. */
+static ZxValue tasks_wire(ZxRuntime *r, ZxValue data) {
+  ZiranJsonHostResult written = ziran_json_host_write(r, data);
+  if (written.error) {
+    zx_error("tasks JSON data: %s", written.error);
+  }
+  return written.value;
+}
+
 static ZxValue call(ZxRuntime *runtime, void *state, ZxValue request) {
   if (request.type != ZX_STRING || request.heap->length > 131072) {
-    return zx_json_stringify(runtime,
-                             error(runtime, "limit", "Task request is too large"));
+    return tasks_wire(runtime, error(runtime, "limit", "Task request is too large"));
   }
-  ZxValue parsed = zx_json_parse(runtime, request, 1);
-  ZxValue decoded = field(runtime, parsed, "value");
-  return zx_json_stringify(runtime, dispatch(runtime, state, decoded));
+  ZxValue decoded = ziran_json_host_read(runtime, request).value;
+  return tasks_wire(runtime, dispatch(runtime, state, decoded));
 }
 
 static void dispose(void *state) {
