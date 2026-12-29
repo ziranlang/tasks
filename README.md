@@ -57,3 +57,21 @@ sandbox. Children inherit host-user authority and process descriptors; there
 are no per-task CPU, memory or instruction quotas. The resolver and execution
 callback are trusted embedding code. Source audit findings belong in
 [audit/](audit/), separate from tests and performance measurements.
+
+## Shared-memory workers
+
+`fibers.h` schedules up to 64 guest workers on the ZX image's owning executor.
+Each worker has a ZX fiber stack, a completion result and an optional exit hook.
+The scheduler keeps suspended fibers rooted until they finish. A joinable slot
+remains allocated until collected. Detached slots are released on return.
+Wait keys identify objects in guest memory. Notification wakes one or all current
+waiters and never stores a permit. The scheduler checks absolute deadlines and
+sleeps on the clock provider when all executions are parked.
+
+The C99 pthread adapter uses these operations because the POSIX task service
+runs separate images and the host executor cannot enter one ZX heap concurrently.
+Workers make progress at cooperative scheduling points, including joins,
+condition waits, contended mutexes, clock sleeps and `sched_yield`. CPU loops
+without scheduling points and blocking host calls can delay all other workers.
+The scheduler uses existing ZX fiber and clock bindings and adds no host library.
+See `src/compiler/frontends/c99/tests/pthread_workers.c` in the SDK.
