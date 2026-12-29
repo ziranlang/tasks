@@ -71,7 +71,9 @@ sleeps on the clock provider when all executions are parked.
 The C99 pthread adapter uses these operations because the POSIX task service
 runs separate images and the host executor cannot enter one ZX heap concurrently.
 Workers make progress at cooperative scheduling points, including joins,
-condition waits, contended mutexes, clock sleeps and `sched_yield`. CPU loops
+condition waits, contended mutexes, clock sleeps, `poll`, `waitpid` and `sched_yield`.
+For providers without wake callbacks, `ztask_io_pause` parks each waiter for
+up to 2 ms between nonblocking probes, respecting its original timeout. CPU loops
 without scheduling points and blocking host calls can delay all other workers.
 The scheduler uses existing ZX fiber and clock bindings and adds no host library.
 See `src/compiler/frontends/c99/tests/pthread_workers.c` in the SDK.

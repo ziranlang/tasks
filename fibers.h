@@ -144,4 +144,45 @@ static inline int ztask_park(const void *key, clockid_t clock,
   self->deadline = NULL;
   return self->status;
 }
+
+/* Providers without a wake callback are sampled nonblocking. Park the caller
+ * between probes so other fibers run and an idle image sleeps. A finite
+ * budget is measured from the original start, never restarted on resumption. */
+static inline int ztask_io_pause(const struct timespec *start,
+                                 const struct timespec *budget) {
+  struct timespec next;
+  if (clock_gettime(CLOCK_MONOTONIC, &next)) {
+    return -1;
+  }
+  long ns = 2000000;
+  if (budget) {
+    time_t elapsed = next.tv_sec - start->tv_sec;
+    long fraction = next.tv_nsec - start->tv_nsec;
+    if (fraction < 0) {
+      --elapsed;
+      fraction += 1000000000;
+    }
+    time_t seconds = budget->tv_sec - elapsed;
+    if (seconds < 0 || (!seconds && budget->tv_nsec <= fraction)) {
+      return 0;
+    }
+    if (seconds <= 1) {
+      long left = seconds * 1000000000L + budget->tv_nsec - fraction;
+      if (left < ns) {
+        ns = left;
+      }
+    }
+  }
+  next.tv_nsec += ns;
+  if (next.tv_nsec >= 1000000000) {
+    next.tv_nsec -= 1000000000;
+    next.tv_sec++;
+  }
+  int error = ztask_park(&next, CLOCK_MONOTONIC, &next);
+  if (error && error != ETIMEDOUT) {
+    errno = error;
+    return -1;
+  }
+  return 1;
+}
 #endif
