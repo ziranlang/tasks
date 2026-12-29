@@ -16,14 +16,15 @@ struct ztask_slot {
   clockid_t clock;
   int status;
 };
-struct ztask_slot ztask_pool[ZTASK_SLOTS];
-int ztask_current, ztask_serial, ztask_live;
-zx_value ztask_fibers;
+/* The names mark library state, which a package file keeps for itself. */
+struct ztask_slot __ztask_pool[ZTASK_SLOTS];
+int __ztask_current, __ztask_serial, __ztask_live;
+zx_value __ztask_fibers;
 
 static inline void ztask_notify(const void *key, int all) {
   for (int i = 0; i < ZTASK_SLOTS; ++i) {
-    if (ztask_pool[i].waiting == key) {
-      ztask_pool[i].waiting = NULL;
+    if (__ztask_pool[i].waiting == key) {
+      __ztask_pool[i].waiting = NULL;
       if (!all) {
         break;
       }
@@ -33,7 +34,7 @@ static inline void ztask_notify(const void *key, int all) {
 
 static inline zx_value ztask_entry(zx_value input) {
   (void)input;
-  struct ztask_slot *s = &ztask_pool[ztask_current];
+  struct ztask_slot *s = &__ztask_pool[__ztask_current];
   s->result = s->run(s->argument);
   if (s->cleanup) {
     s->cleanup();
@@ -44,37 +45,37 @@ static inline zx_value ztask_entry(zx_value input) {
 static inline int ztask_start(void *(*run)(void *), void *arg, int detached,
                               void (*cleanup)(void)) {
   for (int i = 1; i < ZTASK_SLOTS; i++) {
-    struct ztask_slot *s = &ztask_pool[i];
+    struct ztask_slot *s = &__ztask_pool[i];
     if (s->id) {
       continue;
     }
-    if (!ztask_serial) {
-      ztask_fibers = zxv_array();
+    if (!__ztask_serial) {
+      __ztask_fibers = zxv_array();
     }
-    if (ztask_serial == 2147483647) {
+    if (__ztask_serial == 2147483647) {
       return 0;
     }
-    zxv_set(ztask_fibers, zxv_number(i), zxv_fiber_new(zxv_callback(ztask_entry)));
-    s->id = ++ztask_serial;
+    zxv_set(__ztask_fibers, zxv_number(i), zxv_fiber_new(zxv_callback(ztask_entry)));
+    s->id = ++__ztask_serial;
     s->run = run;
     s->argument = arg;
     s->cleanup = cleanup;
     s->detached = detached;
     s->finished = s->joining = s->saved_errno = 0;
-    ztask_live++;
+    __ztask_live++;
     return s->id;
   }
   return 0;
 }
 
 static inline void ztask_resume(int i) {
-  struct ztask_slot *s = &ztask_pool[i];
+  struct ztask_slot *s = &__ztask_pool[i];
   int saved = errno;
   errno = s->saved_errno;
-  ztask_current = i;
+  __ztask_current = i;
   zx_value key = zxv_number(i);
-  zx_value pair = zxv_fiber_resume(zxv_get(ztask_fibers, key), zxv_undefined());
-  ztask_current = 0;
+  zx_value pair = zxv_fiber_resume(zxv_get(__ztask_fibers, key), zxv_undefined());
+  __ztask_current = 0;
   s->saved_errno = errno;
   errno = saved;
   int outcome = (int)zxv_as_number(zxv_get(pair, zxv_number(0)));
@@ -82,9 +83,9 @@ static inline void ztask_resume(int i) {
     zxv_throw(zxv_get(pair, zxv_number(1)));
   }
   if (outcome == 1) {
-    zxv_set(ztask_fibers, key, zxv_undefined());
+    zxv_set(__ztask_fibers, key, zxv_undefined());
     s->finished = 1;
-    ztask_live--;
+    __ztask_live--;
     ztask_notify(s, 1);
     if (s->detached) {
       s->id = 0;
@@ -96,19 +97,19 @@ static inline void ztask_resume(int i) {
  * execution is parked, bounded by the earliest outstanding timer. */
 static inline int ztask_park(const void *key, clockid_t clock,
                              const struct timespec *deadline) {
-  struct ztask_slot *self = &ztask_pool[ztask_current];
+  struct ztask_slot *self = &__ztask_pool[__ztask_current];
   self->waiting = key;
   self->clock = clock;
   self->deadline = deadline;
   self->status = 0;
-  if (ztask_current) {
+  if (__ztask_current) {
     zxv_fiber_yield(zxv_undefined());
   } else {
     do {
       int progress = 0;
       long nap = 10000000;
       for (int i = 0; i < ZTASK_SLOTS; ++i) {
-        struct ztask_slot *s = &ztask_pool[i];
+        struct ztask_slot *s = &__ztask_pool[i];
         if (i && (!s->id || s->finished)) {
           continue;
         }
